@@ -1,0 +1,25 @@
+# Local environment variables containing credentials
+.env
+backend/.env
+
+# Python virtual environment
+backend/venv/
+venv/
+
+# Local SQLite databases
+backend/*.db
+*.db
+
+# Python bytecode and caches
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Local cookies / sessions
+cookies.txt
+backend/cookies.txt
+
+# Temp and test folders
+.testfox/
+backend/scratch/
+scratch/
