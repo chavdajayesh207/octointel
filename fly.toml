@@ -1,12 +1,18 @@
-# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+# fly.toml app configuration file generated for octointel on 2026-11-30T16:55:49Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
 
 app = 'octointel'
-primary_region = 'sin'
+primary_region = 'iad'
 
 [build]
-
 [env]
   PORT = '8080'
+
+[[mounts]]
+  source = 'octointel_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
@@ -17,10 +23,6 @@ primary_region = 'sin'
   processes = ['app']
 
 [[vm]]
-  memory = '512mb'
+  memory = '256mb'
   cpu_kind = 'shared'
   cpus = 1
-
-[mounts]
-  source = 'octointel_data'
-  destination = '/data'
