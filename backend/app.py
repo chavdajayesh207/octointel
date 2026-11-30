@@ -31,7 +31,7 @@ def create_app():
     app.config['MAIL_PORT'] = 587
     app.config['MAIL_USE_TLS'] = True
     app.config['MAIL_USERNAME'] = 'octointellive@gmail.com'
-    app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD', 'wgoh shhm exzb rrxq')  # Gmail App Password
+    app.config['MAIL_PASSWORD'] = os.environ.get('MAIL_PASSWORD', '')  # Gmail App Password (set in .env)
     app.config['MAIL_DEFAULT_SENDER'] = 'octointellive@gmail.com'
 
     # Initialize database
@@ -135,8 +135,10 @@ def create_app():
     return app
 
 
+# Create app at module level so gunicorn can find it: gunicorn app:app
+app = create_app()
+
 if __name__ == '__main__':
-    app = create_app()
     print("Starting OctoIntel Backend...")
     print("─" * 45)
     print("  🌐  Frontend: http://localhost:5000")
@@ -150,5 +152,5 @@ if __name__ == '__main__':
     print("  POST /api/ai_summary   - AI summary")
     print("  POST /api/tts          - Reporter TTS voice")
     print("  GET  /api/health       - Health check")
-    app.run(host='0.0.0.0', port=5000, debug=False)
-
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=False)
